@@ -53,8 +53,7 @@ module Docwright
     YAML
 
     def run # rubocop:disable Metrics/MethodLength
-      ## File.exist? also works for both files and directories but Dir.exist? is specific for folder and return nil if that is named as file name
-      first_run = !Dir.exist?("docs")
+      first_run = !File.exist?(".docwright.yml")
       puts FIRST_RUN_MESSAGE if first_run
 
       create_config_if_missing
